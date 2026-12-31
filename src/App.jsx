@@ -6,6 +6,8 @@ import Footer from './components/footer.jsx'
 import Home from './pages/home.jsx'
 import Login from './pages/login.jsx'
 import Register from './pages/register.jsx'
+import Catalogue from './pages/catalogue.jsx'
+import ArtworkDetails from './pages/artworkDetails.jsx'
 
 function App() {
     return (
@@ -17,7 +19,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
-
+                <Route path="/catalogue" element={<Catalogue />} />
+                <Route path="/artwork/:id" element={<ArtworkDetails />} />
                 <Route path="*" element={
                     <main className="p-16 text-center">
                         <h1 className="text-3xl text-gold">
