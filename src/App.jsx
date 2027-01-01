@@ -8,6 +8,7 @@ import Login from './pages/login.jsx'
 import Register from './pages/register.jsx'
 import Catalogue from './pages/catalogue.jsx'
 import ArtworkDetails from './pages/artworkDetails.jsx'
+import Contact from './pages/contact.jsx'
 
 function App() {
     return (
@@ -20,6 +21,7 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/catalogue" element={<Catalogue />} />
+                <Route path="/contact" element={<Contact />} />
                 <Route path="/artwork/:id" element={<ArtworkDetails />} />
                 <Route path="*" element={
                     <main className="p-16 text-center">
