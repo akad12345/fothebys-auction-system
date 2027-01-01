@@ -15,6 +15,7 @@ import Dashboard from './pages/staff/dashboard.jsx'
 import ManageArtworks from './pages/staff/manageArtworks.jsx'
 import AddArtwork from './pages/staff/addArtwork.jsx'
 import EditArtwork from './pages/staff/editArtwork.jsx'
+import ManageAuctions from './pages/staff/manageAuctions.jsx'
 
 function AppLayout() {
 
@@ -47,6 +48,7 @@ function AppLayout() {
                 <Route path="/staff/artworks/add" element={<AddArtwork />} />
                 <Route path="/staff/artworks/edit/:id" element={<EditArtwork />} />
                 <Route path="/staff/artworks" element={<ManageArtworks />} />
+                <Route path="/staff/auctions" element={<ManageAuctions />} />
                 {/* Fallback page */}
                 <Route
                     path="*"

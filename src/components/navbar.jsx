@@ -1,50 +1,91 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-
-
 function Navbar() {
+
+    const [menuOpen, setMenuOpen] = useState(false)
+
+    const links = [
+        { name: "Home", path: "/" },
+        { name: "Auctions", path: "/auctions" },
+        { name: "Catalogue", path: "/catalogue" },
+        { name: "Contact", path: "/contact" },
+        { name: "Login", path: "/login" }
+    ]
+
     return (
-        <nav className="bg-navy border-b border-gold">
+        <header className="bg-navy border-b border-gold/30">
 
-            <div className="flex items-center justify-between px-8 py-5">
+            <div className="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
 
-                <div>
-                    <h1 className="text-2xl font-serif font-bold text-gold">
+                {/* Website logo */}
+
+                <Link to="/" onClick={() => setMenuOpen(false)}>
+
+                    <h1 className="text-gold text-2xl font-serif">
                         FOTHEBY'S
                     </h1>
 
-                    <p className="text-xs tracking-widest text-muted">
+                    <p className="text-muted text-xs tracking-widest">
                         FINE ART & AUCTIONS
                     </p>
-                </div>
 
-                <div className="hidden md:flex items-center gap-8 text-silver">
+                </Link>
 
-                    <a href="/" className="hover:text-gold">
-                        Home
-                    </a>
+                {/* Desktop navigation */}
 
-                    <a href="/auctions" className="hover:text-gold">
-                        Auctions
-                    </a>
+                <nav className="hidden md:flex items-center gap-8">
 
-                    <a href="/catalogue" className="hover:text-gold ">
-                        Catalogue
-                    </a>
+                    {links.map((link) => (
+                        <Link
+                            key={link.path}
+                            to={link.path}
+                            className="text-silver hover:text-gold transition-colors"
+                        >
+                            {link.name}
+                        </Link>
+                    ))}
 
-                    <a href="/contact" className="hover:text-gold ">
-                        Contact
-                    </a>
+                </nav>
 
-                    <a href="/login" className="border border-gold text-gold px-5 py-2 rounded hover:bg-gold hover:text-midnight">
-                        Login
-                    </a>
+                {/* Mobile menu button */}
 
-                </div>
+                <button
+                    type="button"
+                    onClick={() => setMenuOpen(!menuOpen)}
+                    className="md:hidden text-gold text-3xl"
+                    aria-label={menuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={menuOpen}
+                    aria-controls="mobile-navigation"
+                >
+                    {menuOpen ? "✕" : "☰"}
+                </button>
 
             </div>
 
-        </nav>
+            {/* Mobile navigation */}
+
+            {menuOpen && (
+                <nav
+                    id="mobile-navigation"
+                    className="md:hidden flex flex-col gap-5 px-8 pb-6"
+                >
+
+                    {links.map((link) => (
+                        <Link
+                            key={link.path}
+                            to={link.path}
+                            onClick={() => setMenuOpen(false)}
+                            className="text-silver hover:text-gold"
+                        >
+                            {link.name}
+                        </Link>
+                    ))}
+
+                </nav>
+            )}
+
+        </header>
     )
 }
 
