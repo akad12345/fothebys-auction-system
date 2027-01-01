@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 
 import Navbar from './components/navbar.jsx'
 import Footer from './components/footer.jsx'
@@ -9,31 +9,68 @@ import Register from './pages/register.jsx'
 import Catalogue from './pages/catalogue.jsx'
 import ArtworkDetails from './pages/artworkDetails.jsx'
 import Contact from './pages/contact.jsx'
+import Auctions from './pages/auctions.jsx'
 
-function App() {
+import Dashboard from './pages/staff/dashboard.jsx'
+import ManageArtworks from './pages/staff/manageArtworks.jsx'
+import AddArtwork from './pages/staff/addArtwork.jsx'
+import EditArtwork from './pages/staff/editArtwork.jsx'
+
+function AppLayout() {
+
+    const location = useLocation()
+
+    // Checks whether the current page is a staff page
+    const isStaffPage =
+        location.pathname === "/staff" ||
+        location.pathname.startsWith("/staff/")
+
     return (
-        <BrowserRouter>
+        <>
+            {/* Public navigation */}
+            {!isStaffPage && <Navbar />}
 
-            <Navbar />
-
+            {/* Website routes */}
             <Routes>
+
+                {/* Public pages */}
                 <Route path="/" element={<Home />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/catalogue" element={<Catalogue />} />
-                <Route path="/contact" element={<Contact />} />
                 <Route path="/artwork/:id" element={<ArtworkDetails />} />
-                <Route path="*" element={
-                    <main className="p-16 text-center">
-                        <h1 className="text-3xl text-gold">
-                            Page Coming Soon
-                        </h1>
-                    </main>
-                } />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/auctions" element={<Auctions />} />
+
+                {/* Staff pages */}
+                <Route path="/staff" element={<Dashboard />} />
+                <Route path="/staff/artworks/add" element={<AddArtwork />} />
+                <Route path="/staff/artworks/edit/:id" element={<EditArtwork />} />
+                <Route path="/staff/artworks" element={<ManageArtworks />} />
+                {/* Fallback page */}
+                <Route
+                    path="*"
+                    element={
+                        <main className="min-h-screen p-12 text-center">
+                            <h1 className="text-3xl text-gold">
+                                Page Coming Soon
+                            </h1>
+                        </main>
+                    }
+                />
+
             </Routes>
 
-            <Footer />
+            {/* Public footer */}
+            {!isStaffPage && <Footer />}
+        </>
+    )
+}
 
+function App() {
+    return (
+        <BrowserRouter>
+            <AppLayout />
         </BrowserRouter>
     )
 }

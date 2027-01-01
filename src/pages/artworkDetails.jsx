@@ -124,12 +124,14 @@ function ArtworkDetails() {
                             </p>
 
                         </div>
-<Link
-    to="/contact"
-    className="block text-center bg-gold text-midnight font-semibold rounded-lg py-3 mt-8 hover:opacity-90"
->
-    Enquire About This Lot
-</Link>
+
+                        {/* Contact link */}
+                        <Link
+                            to="/contact"
+                            className="block text-center bg-gold text-midnight font-semibold rounded-lg py-3 mt-8 hover:opacity-90"
+                        >
+                            Enquire About This Lot
+                        </Link>
                     </div>
                     <div className="mt-10 bg-navy rounded-lg p-6">
 
@@ -146,8 +148,8 @@ function ArtworkDetails() {
                                     type="button"
                                     onClick={() => setActiveTab(value)}
                                     className={`pb-4 cursor-pointer transition-colors ${activeTab === value
-                                            ? "text-gold border-b-2 border-gold"
-                                            : "text-muted hover:text-gold"
+                                        ? "text-gold border-b-2 border-gold"
+                                        : "text-muted hover:text-gold"
                                         }`}
                                 >
                                     {label}
